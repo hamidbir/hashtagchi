@@ -14,11 +14,11 @@ body.typing #toast{bottom:12px}
 <details><summary>ابزارهای ویرایش متن</summary><small>هر دکمه فقط همان تغییر را روی متن اعمال می‌کند.</small><div id="tools"></div></details><button class="primary wide" id="go">✦ پیشنهاد هشتگ</button></section>
 <section id="results"><div class="row"><h2>هشتگ‌ها</h2><small>حداکثر پیشنهاد</small><select id="count" aria-label="حداکثر پیشنهاد"></select></div><div id="chips"></div><form class="row" id="manual"><input id="tag" placeholder="هشتگ دلخواه" maxlength="80"><button>＋ افزودن</button></form><small id="hint"></small></section>
 <section><div class="row"><h2>پیش‌نمایش</h2><label><input id="sign" type="checkbox"> امضای کانال</label></div><textarea id="out" readonly rows="4" placeholder="خروجی نهایی اینجا نمایش داده می‌شود." aria-label="خروجی"></textarea><div class="row"><button class="primary grow" id="copy">کپی پست نهایی</button><button id="copyTags">فقط هشتگ‌ها</button></div><textarea hidden readonly id="fallback" aria-label="هشتگ‌ها برای کپی دستی"></textarea></section></main>
-<main id="channel" hidden><section><h2 id="profileTitle"></h2><form id="profile"><label>نام کانال<input id="name" required maxlength="80"></label><label>شناسه عمومی ایتا (اختیاری)<input id="handle" dir="ltr" placeholder="@channel" maxlength="90"></label><div class="row"><label class="grow">نماد نام<input id="icon" maxlength="16"></label><label class="grow">نماد شناسه<input id="badge" maxlength="16"></label></div><label>امضای سفارشی (جایگزین نام و شناسه)<textarea id="footer" rows="2"></textarea></label><label>عبارت دقیق برای ابزار حذف امضای قبلی<textarea id="old" rows="2"></textarea></label><div class="row"><label class="grow">نماد هشتگ<input id="pin" maxlength="12"></label><label class="grow">جداکننده<input id="sep" maxlength="14"></label></div><label>هشتگ‌های ثابت، با فاصله<input id="fixed"></label><label>هشتگ‌های ممنوع در پیشنهادها<input id="ban"></label><label>قوانین کانال، هر خط یک قانون<textarea id="rules" rows="4" placeholder="بارش، بارندگی = هوای_استان"></textarea></label><div class="row"><button class="primary grow">ذخیره کانال</button><button type="button" id="cancel">انصراف</button><button type="button" id="remove">حذف</button></div></form></section></main>
-<main id="learn" hidden><section><h2>آموزش اختصاصی کانال</h2><p id="modelInfo"></p><label id="baseBox" hidden><input type="checkbox" id="base"> استفاده از مدل آماده اختصاصی</label><p>فقط آرشیو مجاز و بررسی‌شده را وارد کن. فایل JSON تلگرام یا متن پست‌های ایتا با هشتگ؛ بین پست‌ها یک خط با سه خط تیره (---) بگذار. خط شمارندهٔ «مشاهده» هم تشخیص داده می‌شود.</p><input type="file" accept=".json,.txt" id="file"><textarea rows="5" id="raw" placeholder="متن پست اول #هشتگ&#10;---&#10;متن پست دوم #هشتگ"></textarea><small>فایل بر متن اولویت دارد. آموزش جدید جای مدل واردشده قبلی را می‌گیرد. پیشنهادهای مناسبتی را بازبینی کن.</small><button id="train" class="primary wide">ساخت مدل محلی</button><button id="forget">حذف مدل واردشده</button></section><section><h2>یادگیری از انتخاب‌ها</h2><label><input type="checkbox" id="feedback"> یادگیری از هشتگ‌های دستی و انتخاب‌شده هنگام کپی</label><p id="feedbackInfo"></p><button id="resetFeedback">پاک کردن یادگیری رفتاری</button></section></main>
+<main id="channel" hidden><section><h2 id="profileTitle"></h2><form id="profile"><h2>شناسنامه کانال</h2><p id="report" style="white-space:pre-line"></p><label>حوزه<select id="area"><option value="">آزاد / چندموضوعی</option></select></label><label>کلیدواژه‌ها با ویرگول<input id="topics" maxlength="200" placeholder="مثلاً کتاب، شعر، داستان کوتاه"></label><small>حوزه و کلیدواژه‌های مرتبط با متن در پیشنهادها اثر دارند. برای پیشنهاد خودکار به آموزش برو.</small><details><summary>مخاطب، منطقه، لحن و هدف (یادداشت)</summary><label>مخاطب<input id="audience" maxlength="100"></label><label>منطقه<input id="region" maxlength="80"></label><label>لحن<input id="tone" maxlength="60"></label><label>هدف<input id="goal" maxlength="120"></label></details><label>نام کانال<input id="name" required maxlength="80"></label><label>شناسه عمومی ایتا (اختیاری)<input id="handle" dir="ltr" placeholder="@channel" maxlength="90"></label><div class="row"><label class="grow">نماد نام<input id="icon" maxlength="16"></label><label class="grow">نماد شناسه<input id="badge" maxlength="16"></label></div><label>امضای سفارشی (جایگزین نام و شناسه)<textarea id="footer" rows="2"></textarea></label><label>عبارت دقیق برای ابزار حذف امضای قبلی<textarea id="old" rows="2"></textarea></label><div class="row"><label class="grow">نماد هشتگ<input id="pin" maxlength="12"></label><label class="grow">جداکننده<input id="sep" maxlength="14"></label></div><label>هشتگ‌های ثابت، با فاصله<input id="fixed"></label><label>هشتگ‌های ممنوع در پیشنهادها<input id="ban"></label><label>قوانین کانال، هر خط یک قانون<textarea id="rules" rows="4" placeholder="بارش، بارندگی = هوای_استان"></textarea></label><div class="row"><button class="primary grow">ذخیره کانال</button><button type="button" id="cancel">انصراف</button><button type="button" id="remove">حذف</button></div></form></section></main>
+<main id="learn" hidden><section><h2>آموزش اختصاصی کانال</h2><p id="modelInfo"></p><label id="baseBox" hidden><input type="checkbox" id="base"> استفاده از مدل آماده اختصاصی</label><p>فقط آرشیو مجاز و بررسی‌شده را وارد کن. فایل JSON تلگرام یا متن پست‌های ایتا با هشتگ؛ بین پست‌ها یک خط با سه خط تیره (---) بگذار. خط شمارندهٔ «مشاهده» هم تشخیص داده می‌شود.</p><input type="file" accept=".json,.txt" id="file"><textarea rows="5" id="raw" placeholder="متن پست اول #هشتگ&#10;---&#10;متن پست دوم #هشتگ"></textarea><small>فایل بر متن اولویت دارد. آموزش جدید جای مدل واردشده قبلی را می‌گیرد. پیشنهادهای مناسبتی را بازبینی کن.</small><button id="inspect" class="wide">تحلیل شناسنامه از پست‌ها</button><small>تا ۵۰۰ پست اول، حتی بدون هشتگ؛ مدل قبلی تغییر نمی‌کند.</small><button id="train" class="primary wide">ساخت مدل محلی</button><button id="forget">حذف مدل واردشده</button></section><section><h2>یادگیری از انتخاب‌ها</h2><label><input type="checkbox" id="feedback"> یادگیری از هشتگ‌های دستی و انتخاب‌شده هنگام کپی</label><p id="feedbackInfo"></p><button id="resetFeedback">پاک کردن یادگیری رفتاری</button></section></main>
 <main id="history" hidden><section><div class="row"><h2>تاریخچه کانال</h2><button id="erase">پاک‌سازی</button></div><p>پست‌های کپی‌شده؛ بازیابی، متن اولیه را برای ویرایش برمی‌گرداند.</p><div id="items"></div></section></main>
 <main id="settings" hidden><section><h2>تنظیمات دستگاه</h2><label>ظاهر<select id="theme"><option value="auto">هماهنگ با ایتا یا دستگاه</option><option value="light">روشن</option><option value="dark">تاریک</option></select></label><label>تاریخچه هر کانال<select id="limit"><option value="0">خاموش و حذف تاریخچه</option><option value="10">۱۰ پست</option><option value="20">۲۰ پست</option><option value="50">۵۰ پست</option><option value="100">۱۰۰ پست</option></select></label><label>نام سازنده برای نمایش در «درباره»<input id="author" maxlength="80"></label><label>راه ارتباطی (اختیاری)<input id="contact"></label></section><section><h2>پشتیبان تنظیمات</h2><p>شامل کانال‌ها، امضاها، قوانین و تنظیمات؛ بدون مدل، انتخاب‌های یادگرفته‌شده، پیش‌نویس و تاریخچه. فایل را خصوصی نگه دار. بازیابی، کانال‌ها را به‌صورت نسخه جدید اضافه می‌کند و تنظیمات عمومی را جایگزین می‌کند.</p><button id="backup">دریافت پشتیبان</button><label>بازیابی فایل پشتیبان<input id="restore" type="file" accept=".json"></label></section></main>
-<main id="help" hidden><section><h2>شروع سریع</h2><ol><li>با «تنظیم کانال» نام، شناسه، امضا و قوانین را ذخیره کن. با ＋ کانال دیگری بساز.</li><li>متن را وارد کن. ابزارهای ویرایش اختیاری‌اند. با لمس هر هشتگ آن را کنار بگذار یا دوباره انتخاب کن.</li><li>پیش‌نمایش را بررسی کن و خروجی را در ایتا بچسبان. برنامه خودش چیزی منتشر نمی‌کند.</li><li>برای پیشنهادهای شخصی، بخش آموزش را باز کن و پست‌های دارای هشتگ را وارد کن.</li></ol><h2>پرسش‌های رایج</h2><details open><summary>پیشنهادها از کجا می‌آیند؟</summary>قوانین کانال، انتخاب‌های قبلی، واژه‌نامه و در صورت آموزش، شباهت آماری واژه‌ها به پست‌های قبلی. تعداد انتخابی سقف پیشنهاد خودکار است؛ ثابت‌ها و موارد دستی جدا هستند. همه پیشنهادها را بررسی کن.</details><details><summary>چرا کپی نشد؟</summary>بعضی مرورگرها دسترسی نمی‌دهند. متن پیش‌نمایش را لمس طولانی و دستی کپی کن. برای نسخه آنلاین از HTTPS استفاده کن.</details><details><summary>چرا پیشنهاد ندارم؟</summary>متن دقیق‌تر بنویس، قانون اضافه کن یا پست‌های بیشتری آموزش بده. موارد تکراری و ممنوع پیشنهاد نمی‌شوند.</details></section><section><h2>حریم خصوصی</h2><p>پردازش روی دستگاه است. متن یا فایل برای تحلیل ارسال نمی‌شود. این نسخه کیت رسمی ایتا را از developer.eitaa.com بارگیری می‌کند و پس از آماده شدن صفحه به ایتا اطلاع می‌دهد. میزبان وب ممکن است اطلاعات درخواست صفحه را ثبت کند. تنظیمات، پیش‌نویس، تاریخچه و نمونه‌های یادگیری در حافظه مرورگر، بدون رمزگذاری برنامه، ذخیره می‌شوند. مدل شامل واژگان و هشتگ‌هاست. داده حساس وارد نکن. پاک کردن داده‌های سایت، تغییر آدرس یا مرورگر ممکن است دسترسی را از بین ببرد. برای حذف همه، داده‌های سایت را از مرورگر پاک کن.</p><h2>درباره هشتگ‌چی · ۱٫۰</h2><p id="credit"></p><small>نسخه ۱.۲.۱ آزمایشی ایتا</small> <button id="back">بازگشت به خانه</button></section></main>
+<main id="help" hidden><section><h2>شروع سریع</h2><ol><li>با «تنظیم کانال» نام، شناسه، امضا و قوانین را ذخیره کن. با ＋ کانال دیگری بساز.</li><li>متن را وارد کن. ابزارهای ویرایش اختیاری‌اند. با لمس هر هشتگ آن را کنار بگذار یا دوباره انتخاب کن.</li><li>پیش‌نمایش را بررسی کن و خروجی را در ایتا بچسبان. برنامه خودش چیزی منتشر نمی‌کند.</li><li>برای پیشنهادهای شخصی، بخش آموزش را باز کن و پست‌های دارای هشتگ را وارد کن.</li></ol><h2>پرسش‌های رایج</h2><details open><summary>پیشنهادها از کجا می‌آیند؟</summary>قوانین کانال، انتخاب‌های قبلی، واژه‌نامه و در صورت آموزش، شباهت آماری واژه‌ها به پست‌های قبلی. تعداد انتخابی سقف پیشنهاد خودکار است؛ ثابت‌ها و موارد دستی جدا هستند. همه پیشنهادها را بررسی کن.</details><details><summary>چرا کپی نشد؟</summary>بعضی مرورگرها دسترسی نمی‌دهند. متن پیش‌نمایش را لمس طولانی و دستی کپی کن. برای نسخه آنلاین از HTTPS استفاده کن.</details><details><summary>چرا پیشنهاد ندارم؟</summary>متن دقیق‌تر بنویس، قانون اضافه کن یا پست‌های بیشتری آموزش بده. موارد تکراری و ممنوع پیشنهاد نمی‌شوند.</details></section><section><h2>حریم خصوصی</h2><p>پردازش روی دستگاه است. متن یا فایل برای تحلیل ارسال نمی‌شود. این نسخه کیت رسمی ایتا را از developer.eitaa.com بارگیری می‌کند و پس از آماده شدن صفحه به ایتا اطلاع می‌دهد. میزبان وب ممکن است اطلاعات درخواست صفحه را ثبت کند. تنظیمات، پیش‌نویس، تاریخچه و نمونه‌های یادگیری در حافظه مرورگر، بدون رمزگذاری برنامه، ذخیره می‌شوند. مدل شامل واژگان و هشتگ‌هاست. داده حساس وارد نکن. پاک کردن داده‌های سایت، تغییر آدرس یا مرورگر ممکن است دسترسی را از بین ببرد. برای حذف همه، داده‌های سایت را از مرورگر پاک کن.</p><h2>درباره هشتگ‌چی · ۱٫۰</h2><p id="credit"></p><small>نسخه ۱.۳ آزمایشی ایتا</small> <button id="back">بازگشت به خانه</button></section></main>
 <nav><button data-page="home">خانه</button><button data-page="channel">کانال</button><button data-page="learn">آموزش</button><button data-page="history">تاریخچه</button><button data-page="settings">تنظیمات</button></nav><div role="status" id="toast" hidden></div><script>'use strict';const bundled=null, config={"author":"","contact":""};
 // Pure functions shared by the browser and the Node tests.
 const normalize = s => s.replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065fـ]/g,'');
@@ -210,14 +210,71 @@ function segments(raw,auto){
 }
 function decode(s){const obj=JSON.parse(s),rows=Array.isArray(obj)?obj:obj.posts||obj.messages;if(!Array.isArray(rows))throw Error();const chunks=rows.map(r=>{let t=typeof r==='string'?r:r.text;if(Array.isArray(t))t=t.map(x=>typeof x==='string'?x:x.text||'').join('');return typeof t==='string'&&t.trim()?t+' '+(r.tags||[]).map(x=>'#'+x).join(' '):''}).filter(Boolean);if(!chunks.length)throw Error();return chunks.join('\n---\n')}
 
+const areas = `خبری خبر اخبار گزارش خبرنگار اطلاعیه
+فروشگاهی خرید فروش سفارش تخفیف قیمت محصول
+آموزشی آموزش درس دوره تمرین آزمون مهارت
+مذهبی قرآن نماز دعا حدیث زیارت
+فرهنگی کتاب شعر رمان هنر سینما ادبیات
+سرگرمی طنز معما سرگرمی لطیفه خنده
+شخصی خاطره روزمرگی دلنوشته سفرنامه
+کسب‌وکار بازاریابی مشتری کارآفرینی برند کسب‌وکار
+ورزشی فوتبال لیگ مسابقات والیبال ورزش
+فناوری فناوری موبایل نرم‌افزار هوش برنامه‌نویسی
+سلامت سلامت تغذیه پزشکی بهداشت درمان
+آشپزی آشپزی پخت غذا دسر مواد
+گردشگری سفر تور گردشگری طبیعت اقامت
+اقتصادی اقتصاد بورس ارز تورم سرمایه
+سایر`.split('\n').map(s=>s.split(' '));
+function initIdentity(){
+ for(const [a] of areas)$('area').add(new Option(a,a));
+ $('inspect').onclick=async()=>{
+ const target=c,f=$('file').files[0],raw=$('raw').value;
+ if(!f&&!raw.trim())return toast('اول چند پست وارد کن');
+ if(f?.size>60000000)return toast('فایل بیش از ۶۰ مگابایت است');
+ try{
+ const s=f?await f.text():raw;
+ if(target!==c||page!=='learn')return;
+ const posts=(f&&/\.json$/i.test(f.name)?decode(s.replace(/^\uFEFF/,'')).split('\n---\n'):segments(s,true)).map(x=>x.trim()).filter(Boolean).slice(0,500);
+ if(!posts.length)return toast('پستی پیدا نشد');
+ const freq=new Map(),tags=new Map(),hits=new Map();let length=0,emoji=0,total=0;
+ const inc=(m,k)=>m.set(k,(m.get(k)||0)+1);
+ const top=m=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+ for(const post of posts){
+ length+=post.match(/\S+/g)?.length||0;
+ if(/\p{Extended_Pictographic}/u.test(post))emoji++;
+ const ws=new Set(words(post));
+ for(const w of ws)if(w.length>2&&!['برای','این','های','است','بود','شود','شده','کرد','یک','دارد','بیش','های','خواهد','اگر','همه','خود','نیز'].includes(w))inc(freq,w);
+ for(const t of new Set(post.match(/#[\p{L}\p{N}_‌]+/gu)||[])){inc(tags,t);total++}
+ for(const [a,...terms] of areas)if(terms.some(w=>ws.has(w)))inc(hits,a);
+ }
+ const [best,second]=top(hits),n=posts.length;
+ const area=best&&hits.get(best)>(hits.get(second)||0)?best:'';
+ navigate('channel');
+ if(area&&!c.area)$('area').value=area;
+ if(!c.topics)$('topics').value=top(freq).join('، ').slice(0,200);
+ $('report').textContent=`تحلیل ${fa(n)} پست اول • میانگین ${fa(Math.round(length/n))} کلمه و ${fa(+(total/n).toFixed(1))} هشتگ یکتا در هر پست • ${fa(Math.round(100*emoji/n))}٪ دارای ایموجی\nحوزه احتمالی: ${area||'نامشخص یا ترکیبی'}\nواژه‌های پرتکرار: ${top(freq).join('، ')||'—'}\nهشتگ‌های پرتکرار: ${top(tags).join(' ')||'—'}\nفقط جاهای خالی پیشنهاد گرفته‌اند. پیش از ذخیره ویرایش کن.`;
+ }catch{toast('فایل یا قالب متن را بررسی کن')}
+ };
+}
+function relevant(c,text){
+ const terms=areas.find(x=>x[0]===c.area)?.slice(1)||[];
+ const ws=new Set(words(text));
+ const topics=normalize(c.topics).split(/[,،\n]/).map(t=>t.trim()).filter(t=>t.length>1&&(ws.has(t)||t.includes(' ')&&normalize(text).includes(t)));
+ if(terms.some(t=>ws.has(t)))topics.push(c.area);
+ return topics.slice(0,2);
+}
+
 const $=id=>document.getElementById(id),fa=n=>n.toLocaleString('fa-IR'), storage='hc1-'+(bundled?'private':'public');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
-const preset={name:'کانال من',handle:'',icon:'📢',badge:'🆔',pin:'📌',sep:'|',footer:'',old:'',fixed:'',ban:'',rules:''};
+const identity={area:'',topics:'',audience:'',region:'',tone:'',goal:''};
+const preset={...identity,name:'کانال من',handle:'',icon:'📢',badge:'🆔',pin:'📌',sep:'|',footer:'',old:'',fixed:'',ban:'',rules:''};
 function fresh(){return {...preset,id:uid(),draft:'',history:[],memory:[],feedback:true,sign:false,count:5,base:false}}
 const settings={theme:'auto',limit:20,...config};let state={...settings,channels:[fresh()],index:0};
 if(bundled)Object.assign(state.channels[0],{name:'شبکه اختصاصی',base:true});
 function warning(){ $('warn').textContent='ذخیره‌سازی انجام نشد. فضای مرورگر را بررسی کن و از تنظیمات پشتیبان بگیر.' }
 try{const x=JSON.parse(localStorage.getItem(storage));if(x?.channels?.[x.index])state=x}catch{warning()}
+for(const x of state.channels)for(const k in identity)x[k]??='';
+initIdentity();
 function save(){try{localStorage.setItem(storage,JSON.stringify(state))}catch{warning()}}
 let timer;function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3600)}
 const media=matchMedia('(prefers-color-scheme: dark)');function theme(){let dark=media.matches;try{const app=window.Eitaa?.WebApp;if(app?.platform && app.platform!=='unknown' && ['light','dark'].includes(app.colorScheme))dark=app.colorScheme==='dark'}catch{}
@@ -244,6 +301,7 @@ let c,page,adding=false,model=null,modelSize=0,builtin=null,off,extras,picked,un
 function button(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
 function navigate(next,create=false){page=next;adding=create;document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==page);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  if(page==='channel'){
+ $('report').textContent='';
  $('profileTitle').textContent=create?'کانال جدید':'تنظیمات کانال';$('remove').hidden=create||state.channels.length===1;
  for(const k in preset)$(k).value=create?(k==='name'?'':preset[k]):c[k];}
  if(page==='home')render();if(page==='learn')trainingInfo();if(page==='history')historyList();
@@ -260,7 +318,7 @@ function activate(i){state.index=i;c=state.channels[i];$('channels').replaceChil
 $('channels').onchange=()=>activate(+$('channels').value);
 function validate(x){if(!x.name||!/^\w*$/.test(x.handle))throw Error('نام کانال و شناسه انگلیسی را بررسی کن.');parseRules(x.rules)}
 $('profile').onsubmit=e=>{e.preventDefault();const x={};for(const k in preset)x[k]=$(k).value.trim();x.handle=x.handle.replace(/^(?:https?:\/\/)?eitaa\.com\/|^@/i,'').replace(/\/$/,'');try{validate(x)}catch(err){return toast(err.message)}
- if(adding)state.channels.push({...fresh(),...x,sign:true});else Object.assign(c,x,{sign:true});activate(adding?state.channels.length-1:state.index);toast('کانال ذخیره شد')};
+ if(adding)state.channels.push({...fresh(),...x,sign:true});else Object.assign(c,x,{sign:c.sign||!!(x.footer&&!c.footer)});activate(adding?state.channels.length-1:state.index);toast('کانال ذخیره شد')};
 $('remove').onclick=async()=>{if(state.channels.length<2||!confirm('کانال و داده‌های محلی آن حذف شوند؟'))return;const target=c;try{await dbOp(target.id,'delete')}catch{if(target.trained)return toast('حذف مدل ممکن نشد')};state.channels.splice(state.channels.indexOf(target),1);activate(0)};
 const locations='تهران بیرجند مشهد اصفهان تبریز کرمان رشت یزد شیراز زاهدان ارومیه کرج همدان اراک قزوین بوشهر اهواز بندرعباس کرمانشاه ایلام قم ساری سنندج اردبیل گرگان زنجان شهرکرد یاسوج خرم‌آباد بجنورد سمنان کیش طبس فردوس قاین گناباد نیشابور خراسان_جنوبی خراسان_شمالی خراسان_رضوی سیستان_و_بلوچستان مازندران گیلان خوزستان هرمزگان کردستان لرستان آذربایجان_شرقی آذربایجان_غربی ایران'.split(' ');
 const events='نوروز یلدا اربعین عاشورا تاسوعا محرم ماه_رمضان عید_فطر عید_قربان عید_غدیر روز_مادر روز_پدر روز_معلم روز_دانشجو روز_خبرنگار هفته_دفاع_مقدس دهه_فجر شب_قدر نیمه_شعبان'.split(' ');
@@ -275,6 +333,7 @@ function render(){$('fallback').hidden=true;const text=c.draft,seen=existing(tex
  const rules=parseRules(c.rules),custom=new Set(rules.map(r=>key(r.tag)));
  const general=suggest(text,[...rules,...more],200);general.filter(t=>custom.has(key(t))).forEach(t=>add(t,'اختصاصی کانال'));
  if(c.feedback)learned(text).slice(0,2).forEach(t=>add(t,'اختصاصی کانال'));
+ relevant(c,text).forEach(t=>add(t,'از شناسنامه کانال'));
  const trained=model?model(text):[];if(bundled&&c.base){builtin??=make(bundled);trained.push(...builtin(text))}
  const pool=general.filter(t=>!custom.has(key(t)));for(let i=0;i<Math.max(pool.length,trained.length)&&n<c.count;i++){if(pool[i])add(pool[i]);if(trained[i])add(trained[i])}}
  for(const [g,ts] of groups){const label=document.createElement('small');label.textContent=g;root.append(label);for(const t of ts){const k=key(t),b=button('#'+t,()=>{if(off.delete(k))picked.add(k);else{off.add(k);picked.delete(k)}render()});b.setAttribute('aria-pressed',String(!off.has(k)));root.append(b)}}
@@ -320,7 +379,7 @@ function applySettings(s){if(s.limit<state.limit&&!confirm('تاریخچه هم�
 for(const k in settings)$(k).onchange=()=>applySettings({...Object.fromEntries(Object.keys(settings).map(t=>[t,state[t]])),[k]:k==='limit'?+$(k).value:$(k).value});
 const subset=(obj,keys)=>Object.fromEntries(Object.keys(keys).map(k=>[k,obj[k]]));
 $('backup').onclick=()=>{const data={version:1,settings:subset(state,settings),channels:state.channels.map(x=>subset(x,{...preset,count:5,sign:true,feedback:true}))};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='HashtagChi-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),s=subset(data.settings,settings);if(data.version!==1||!['auto','light','dark'].includes(s.theme)||![0,10,20,50,100].includes(s.limit)||typeof s.author!=='string'||typeof s.contact!=='string'||!data.channels.length)throw Error();const list=data.channels.map(r=>{const x=subset(r,preset);if(Object.values(x).some(t=>typeof t!=='string')||!Number.isInteger(r.count)||r.count<1||r.count>15)throw Error();validate(x);return {...fresh(),...x,count:r.count,feedback:!!r.feedback,sign:!!r.sign}});if(confirm('افزودن '+fa(list.length)+' کانال و جایگزینی تنظیمات؟')&&applySettings(s)){const i=state.channels.length;state.channels=state.channels.concat(list);activate(i);toast('بازیابی انجام شد')}}catch{toast('پشتیبان معتبر نیست')}finally{e.target.value=''}};
+$('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),s=subset(data.settings,settings);if(data.version!==1||!['auto','light','dark'].includes(s.theme)||![0,10,20,50,100].includes(s.limit)||typeof s.author!=='string'||typeof s.contact!=='string'||!data.channels.length)throw Error();const list=data.channels.map(r=>{const x=subset({...identity,...r},preset);if(Object.values(x).some(t=>typeof t!=='string')||!Number.isInteger(r.count)||r.count<1||r.count>15)throw Error();validate(x);return {...fresh(),...x,count:r.count,feedback:!!r.feedback,sign:!!r.sign}});if(confirm('افزودن '+fa(list.length)+' کانال و جایگزینی تنظیمات؟')&&applySettings(s)){const i=state.channels.length;state.channels=state.channels.concat(list);activate(i);toast('بازیابی انجام شد')}}catch{toast('پشتیبان معتبر نیست')}finally{e.target.value=''}};
 theme();activate(state.index);
 </script><script>
   function notifyReady(){const app=window.Eitaa?.WebApp;
